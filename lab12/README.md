@@ -79,16 +79,23 @@ Use the lecture's undirected edges `A--B: 3`, `B--C: 2`, `A--C: 7`, and
 `C--D: 1`. Process intermediate vertices in order `A, B, C, D`.
 The `A` round makes no changes.
 
+     A 
+ 3 /   \ 7.  1
+B. ---- C  ----- D
+     2
+
 **TODO 1.1:** Complete these updates in order. Show the sum used for each
 candidate. Use values available in that round.
 
-| Round | Entry | Old value | Candidate | New value |
-|---|---|---|---|---|
-| `B` | `A -> C` | 7 | TODO | TODO |
-| `C` | `A -> D` | infinity | TODO | TODO |
-| `C` | `B -> D` | infinity | TODO | TODO |
+| Round | Entry   | Old value | Candidate | New value |
+|---    |---      |---        |---        |---|
+| `B`   | `A -> C`| 7         | 3 + 2 = 5 | 5 |
+| `C`   | `A -> D`| infinity  | 5 + 1 = 6 | 6 |
+| `C`   | `B -> D`| infinity  | 2 + 1 = 3 | TODO |
 
 Give a shortest path from `A` to `D` and its length. 
+--> shortest path: A --> B --> C --> D 
+--> length: 6
 
 [**TODO**]
 
@@ -105,7 +112,9 @@ negative cycle exists. An empty matrix returns `[]`.
 **TODO 1.3:** Derive the time and auxiliary space bounds from the loops
 and copied matrix. Explain why a route found through `B` can be reused
 in the later `C` round. 
-
+--> time complexity : theta(V^3) 
+--> auxiliary space complexity : theta (n^2) 
+--> a route found thru B can be reused in the later C round because B is a vertec that finihes before C and there would be distance already written so in the C round it can use those to get the new length. 
 
 
 ---
@@ -121,11 +130,11 @@ string `a` into string `b`. Each **insertion**, **deletion**, or
 Let `dp[i][j]` be the distance from the first `i` characters of `a` to the
 first `j` characters of `b`. The last operation gives three possibilities:
 
-| Operation | Cost from a smaller problem |
-|---|---|
-| Delete `a[i-1]` | `dp[i-1][j] + 1` |
-| Insert `b[j-1]` | `dp[i][j-1] + 1` |
-| Substitute or match | `dp[i-1][j-1] + cost` |
+| Operation           | Cost from a smaller problem |
+|---                  |---                          |
+| Delete `a[i-1]`     | `dp[i-1][j] + 1`            |
+| Insert `b[j-1]`     | `dp[i][j-1] + 1`            |
+| Substitute or match | `dp[i-1][j-1] + cost`       |
 
 Here `cost` is 0 when the characters match and 1 otherwise. Take the
 smallest of the three values. The base cases also count edits:
@@ -155,11 +164,11 @@ EDIT-DISTANCE(a, b)
 Use `a = "cat"` and `b = "cut"`. The first two rows are provided.
 
 | Prefix of `a` | Empty | c | cu | cut |
-|---|---|---|---|---|
-| Empty | 0 | 1 | 2 | 3 |
-| c | 1 | 0 | 1 | 2 |
-| ca | 2 | TODO | TODO | TODO |
-| cat | 3 | TODO | TODO | TODO |
+|---            |---    |---|--- |---  |
+| Empty         | 0     | 1 | 2  | 3   |
+| c             | 1     | 0 | 1  | 2   |
+| ca            | 2     | 1 | 1  | 2   |
+| cat           | 3     | 2 | 2  | 1   |
 
 **TODO 2.1:** Fill the six cells. For `dp[2][2]`, show all three candidate
 costs and identify the operation that produces the minimum. 
@@ -172,6 +181,9 @@ Empty strings are valid inputs. Character comparisons are case-sensitive.
 **TODO 2.3:** Derive time and space bounds for lengths `m` and `n`.
 Explain why transforming an empty string into a nonempty string requires
 a nonzero base-case value.
+--> time complexity - theta (mn) 
+--> space complexity - theta (mn)
+--> transforming an empty string into a nonempty string requires a nonzero base case value since it has no characters to match or delete so it would have to insert at the base case. 
 
 ---
 
