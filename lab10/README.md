@@ -16,12 +16,12 @@ algorithm.
 
 ## Files and deliverables
 
-| File | Your work |
-|---|---|
-| `README.md` | Complete the short traces and analysis questions |
-| `weighted_graphs.py` | Complete the two implementation TODOs |
-| `min_priority_queue.py` | Provided priority queue |
-| `lab_checks.py` | Provided automated checks |
+| File                    | Your work                                        |
+|---                      |---                                               |
+| `README.md`             | Complete the short traces and analysis questions |
+| `weighted_graphs.py`    | Complete the two implementation TODOs            |
+| `min_priority_queue.py` | Provided priority queue                          |
+| `lab_checks.py`         | Provided automated checks                        |
 
 - [ ] Part 1: Trace and implement Prim's algorithm.
 - [ ] Part 2: Trace and implement Dijkstra's algorithm, then compare the two.
@@ -36,13 +36,13 @@ and finite numeric weights.
 Both algorithms repeatedly choose the vertex with the smallest value.
 The provided binary min-heap supports these operations:
 
-| Python | Meaning |
-|---|---|
-| `MinPriorityQueue(values)` | Build a queue with one entry per vertex |
-| `queue.pop_min()` | Remove and return the minimum vertex |
-| `queue.decrease_key(v, value)` | Lower the priority of vertex `v` |
-| `v in queue` | Check whether `v` is still waiting |
-| `while queue:` | Continue while vertices remain |
+| Python                         | Meaning                                 |
+|---                             |---                                      |
+| `MinPriorityQueue(values)`     | Build a queue with one entry per vertex |
+| `queue.pop_min()`              | Remove and return the minimum vertex    |
+| `queue.decrease_key(v, value)` | Lower the priority of vertex `v`        |
+| `v in queue`                   | Check whether `v` is still waiting      |
+| `while queue:`                 | Continue while vertices remain          |
 
 The queue copies the initial values. When a value improves, update your
 array **and** call `decrease_key`. Equal priorities are settled by vertex
@@ -116,17 +116,22 @@ a disconnected graph.
 using its two endpoint labels.
 
 | Vertex removed | Edge added | `key[D]` | `key[E]` |
-|---|---|---|---|
-| `B` | TODO | TODO | TODO |
-| `C` | TODO | TODO | TODO |
-| `D` | TODO | TODO | TODO |
+|---             |---         |---       |---       |
+| `B`            | A--B       | 4        | infinity |
+| `C`            | B--C       | 4        | 6        |
+| `D`            | B--D       | 4        | 6        |
 
 1. Which vertex becomes `C`'s parent, and what causes the change? 
-
+- B becomes C's parent because of the weight is cheaper than A--C. 1 < 3, so B becomes the parent.
 
 2. After removing `E`, what are the tree's four edges and total weight? 
-
-
+         A
+ (2)  /. (1)
+      B ---- C
+   (4) \.      \ (6)
+       D.      E
+- edges: A--B (2) + B--C (1) + B--D (4) + C--E(6)
+- total weight = 2 + 1 + 4 + 6 = 13
 
 ### 1.2 Implementation
 
@@ -197,14 +202,16 @@ path, follow its parents back to the source and reverse that sequence.
 relaxations in execution order. Record the distance and parent of `v`
 after each check, including checks that leave them unchanged.
 
-| Edge checked | Candidate | Distance of `v` | Parent of `v` |
-|---|---|---|---|
-| `B -> C` | TODO | TODO | TODO |
-| `C -> D` | TODO | TODO | TODO |
-| `C -> E` | TODO | TODO | TODO |
-| `D -> E` | TODO | TODO | TODO |
+| Edge checked | Candidate  | Distance of `v` | Parent of `v` |
+|---           |---         |---              |---            |
+| `B -> C`     | 2 + 1 = 3  | 3               | A             |
+| `C -> D`     | 3 + 5 = 8  | 6               | B             |
+| `C -> E`     | 3 + 6 = 9  | 9               | C             |
+| `D -> E`     | 6 + 7 = 13 | 9               | D             |
 
 Give the final distance array and the shortest path from `A` to `E`:
+- final distance array : [0, 2, 3, 6, 9]
+- shortest path from `A` to `E` : A --> C --> E = 9
 
  **TODO**
 
@@ -222,21 +229,49 @@ undirected graphs, including graphs with unreachable vertices.
 1. Change only the weight of `A--C` to `2.5`. Starting from `A`, what is
    `C`'s parent under each algorithm? What quantity does each algorithm
    minimize? 
+                  A
+         (2) /(1)  \(2.5)
+           B  ----  C 
+          (4)\.  /(5) \ (6)
+               D ------- E
+                    (7)
+   - under prim's algorithm, C's parent is B since the distance from B -- C is one and that is less than 2 and 2.5.
+   - under dijkstra's algorithm, C's parent is A since the direct weight would be 2.5 and if it went thru B it would be 2 + 1 = 3.
 
-
-2. Consider the directed edges `S -> A: 2`, `S -> B: 5`, and `B -> A: -4`.
+3. Consider the directed edges `S -> A: 2`, `S -> B: 5`, and `B -> A: -4`.
    Starting from `S`, which distance does Dijkstra finalize too early?
    Give the actual shortest distance and explain why the negative edge
    causes a problem.
+    -                  S
+                / (2)   \ (5)
+                A <----- B
+                     (-4)
+  - starting from S, Dijkstra finalizes the distance A too early because it starts of comparing 2 and 5.
+  - actual shortest distance: 
+      S --> B --> A = 0 + 5 + (-4) = 1
+  - the negative edge causes a problem because in this algorithm it takes the first lowest number nad having a negative weight can shorten the distance later. 
 
-
-3. Let `V` and `E` be the numbers of vertices and edges. For the provided
+4. Let `V` and `E` be the numbers of vertices and edges. For the provided
    heap, building the queue takes `O(V)`, each removal or decrease takes
    `O(log V)`, and membership takes `O(1)`. For **each algorithm**, count
    removals and possible decreases, then derive the worst-case time and
    auxiliary space bounds. Exclude the input graph from space. What is
    the time bound if finding the minimum instead scans an unsorted array
    of vertices?
+   
+   - prim's algorithm: 
+     removals : V times --> O(V log V)
+     possible decreases : once per edge --> O(E log V)
+     worst case time : (O(V log V) + O(E log V)) = ((O (V+E) log V)) = O(E log V)
+     auxiliary space bounds : O(V)
+     time bound if finding the min : scanning would take O(V^2) time and updating the keys would be in O(E) time so in total combined that would be O(V^2)
+
+   - dijkstra's algorithm:
+     removals : V times --> O(V log V)
+     possible decreases : once per edge --> O(E log V)
+     worst case time : O(V log V) + O(E log V)) = ((O (V + E) log V)) = O(E log V)
+     auxiliary space bounds: O(V)
+     time bound if finding the min : same as prim's algorithm 
 
 
 ---
