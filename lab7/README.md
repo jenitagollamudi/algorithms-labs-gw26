@@ -22,11 +22,11 @@ pseudocode, and practice traces. The current sections cover:
 
 ## Files and deliverables
 
-| File | Your work |
-|---|---|
-| `README.md` | Complete the traces and complexity questions |
-| `string_search.py` | Fill in the four implementation TODOs |
-| `lab_checks.py` | Provided automated checks; do not edit |
+| File               | Your work                                    |
+|---                 |---                                           |
+| `README.md`        | Complete the traces and complexity questions |
+| `string_search.py` | Fill in the four implementation TODOs        |
+| `lab_checks.py`    | Provided automated checks; do not edit       |
 
 - [ ] Part 1: Trace and implement naive search.
 - [ ] Part 2: Trace, implement, and analyze Rabin–Karp.
@@ -81,12 +81,15 @@ NAIVE-SEARCH(T, P)
 List the text indices checked, in order, including the one where a mismatch
 occurs. Record where $j$ stops and whether you add $s$ to the results.
 
+T = "abacaabadcab"
+P = "aba"
+
 | Shift `s` | Text indices checked | Final `j` | Append `s`? |
-|---|---|---|---|
-| 1 | `1` | 0 | No |
-| 2 | TODO | TODO | TODO |
-| 4 | TODO | TODO | TODO |
-| 5 | TODO | TODO | TODO |
+|---        |---                   |---        |---          |
+| 1         | `1`                  | 0         | No          |
+| 2         | 2, 3                 | 1         | no          |
+| 4         | 4,5                  | 1         | no          |
+| 5         | 5,6,7                | 3         | yes         |
 
 ### 1.2 Implementation
 
@@ -174,9 +177,16 @@ At shift `6`, the hash is `7`; all five characters match, so record `6`.
 1. **Move from shift `6` to `7`.** Which digit leaves the window, and which
    digit enters? Substitute them into the rolling-hash formula and calculate
    the new hash.
-2. **Check shift `12`.** Its hash is `7`, so compare the characters. List the
+   - leaves the window: 3
+   - enters the window: 2
+   - new hash: ( 10 ((7-3) 3 ) + 2 ) mod 13 = 8
+     
+3. **Check shift `12`.** Its hash is `7`, so compare the characters. List the
    text and pattern indices checked before stopping. Is this a match or a
    spurious hit?
+   - text: 6
+   - pattern : 3
+   - spurios hit since 6 and 3 don't match
 
 ### 2.2 Implementation
 
@@ -201,13 +211,15 @@ operation takes constant time.
 Give tight bounds in terms of $n$ and $m$. The search column includes both
 hash comparisons and character checks.
 
-| Case | Build hashes | Search | Total |
-|---|---|---|---|
-| Best | TODO | TODO | TODO |
-| Worst | TODO | TODO | TODO |
+| Case  | Build hashes | Search       | Total         |
+|---    |---           |---           |---            |
+| Best  | O(m)         | o(n-m+1)     | O(n)          |
+| Worst | O(m)         | o(n-m+1) x m | O(n-m+1) x m  |
 
 For each case, explain in one sentence how many windows need character checks
 and how many characters are checked in each one.
+- for best case, zero windows need character checks
+- for worst case, n -m + 1 windows need character checks 
 
 ### Connection: Searching for several patterns
 
@@ -299,13 +311,16 @@ its starting value and each value it reaches. Write “none” if no fallback oc
 The first row is worked: `P[2] == P[4]`, so `k` increases to `3`.
 
 | Index `j` | Starting `k` | Fallbacks | `pi[j]` |
-|---|---|---|---|
-| 4 | 2 | none | 3 |
-| 5 | 3 | TODO | TODO |
-| 6 | 0 | TODO | TODO |
+|---        |---           |---        |---      |
+| 4         | 2            | none      | 3       |
+| 5         | 3            | 3->1->0   | 0.      |
+| 6         | 0            | None      | 1.      |
 
 Now trace the matcher at `i = 8`, starting with `q = 6`. Which pattern index
 is compared with `T[8]`? What shift is recorded, and what is `q` afterward?
+- p[6] is compared with t[8]
+- shift recorded: 8 - 7 + 1 = 2
+- value of q afterward: 1
 
 ### 3.2 Implementation
 
@@ -328,10 +343,10 @@ to build `pi`. Assume $1 \le m \le n$ and that the search returns all matches.
 
 Give tight bounds in terms of $n$ and $m$.
 
-| Case | Build `pi` | Search | Total |
-|---|---|---|---|
-| Best | TODO | TODO | TODO |
-| Worst | TODO | TODO | TODO |
+| Case | Build `pi` | Search  | Total     |
+|---   |---         |---      |---        |   
+| Best | theta(m)   | theta(n)| theta(n)  |
+| Worst| theta(m)   | theta(n)| theta(n)  |
 
 Explain the worst-case bound in a few lines. Across the whole scan, how often
 can `q` increase? How does that limit the number of fallbacks? Use the same
