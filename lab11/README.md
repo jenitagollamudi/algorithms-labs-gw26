@@ -17,12 +17,12 @@ also cover maximum flow from the November 12 lecture.
 
 ## Files and deliverables
 
-| File | Your work |
-|---|---|
-| `README.md` | Short traces and analysis questions |
+| File                     | Your work                                 |
+|---                       |---                                        |
+| `README.md`              | Short traces and analysis questions       |
 | `dynamic_programming.py` | Four implementation TODOs (Parts 1 and 2) |
-| `network_flow.py` | One implementation TODO (Part 3) |
-| `lab_checks.py` | Provided checks |
+| `network_flow.py`        | One implementation TODO (Part 3)          |
+| `lab_checks.py`          | Provided checks                           |
 
 - [ ] Build the knapsack table and recover the selected items.
 - [ ] Build the LCS table and recover a common subsequence.
@@ -55,10 +55,10 @@ Items with identical weights and values are still separate items.
 The lecture example has capacity `10`:
 
 | Item | Weight | Value |
-|---|---|---|
-| 1 | 6 | 30 |
-| 2 | 5 | 20 |
-| 3 | 5 | 20 |
+|---   |---     |---    |
+| 1    | 6      | 30    |
+| 2    | 5      | 20    |
+| 3    | 5      | 20    |
 
 Choosing the highest value-to-weight ratio first takes item 1 and leaves
 four units of unused capacity. A DP table lets us compare all valid
@@ -99,13 +99,16 @@ it (`20 + dp[1][1] = 20`). The cell stays 30.
 **TODO 1.1:** Use the lecture example. For each cell, show the value for
 skipping the item, the value for taking it, and the resulting cell value.
 
-| Cell | Skip | Take | Result |
-|---|---|---|---|
-| `dp[2][5]` | TODO | TODO | TODO |
-| `dp[2][10]` | TODO | TODO | TODO |
-| `dp[3][10]` | TODO | TODO | TODO |
+| Cell       | Skip          | Take                        | Result |
+|---         |---            |---                          |---     |
+| `dp[2][5]` | dp[1][5] = 0  | 20 + dp[1][0] = 20 + 0 = 20 | 20     |
+| `dp[2][10]`| dp[1][10] = 30| 20 + dp[1][5] = 20 + 0 = 20 | 20     |
+| `dp[3][10]`| dp[2][10] = 30| 20 + dp[2][5] = 20 + 20 = 40| 40     |
 
 Which items produce the final answer? Give their total weight and value.
+--> items : 3 and 2
+--> total weight : 5 + 5 = 10
+--> value : 20 + 20 = 40
 
 **TODO**
 
@@ -142,16 +145,21 @@ Keep all inputs unchanged.
 
 1.  Derive the time and space bounds for building the table in terms of `n`
     and `W`. Give the traceback time separately.
+    --> time : O(nW) since the grid to fill is (n+1) x (W+1) and in each cell its O(1).
+    --> space : O(nW) to store the table
+    --> traceback time : O(n) since the loop goes backward from n to one so it does the work which is O(1) for each cell
 
     **TODO**
 
-2.  A positive capacity stored in `b` binary bits can be as large as
+3.  A positive capacity stored in `b` binary bits can be as large as
     `2^b - 1`. Why is the table algorithm called *pseudo-polynomial*? What
     happens to its number of columns as `b` grows?
+    --> the table is called psuedo-polynomial because the runtime is polynomial in the numeric value of the input, instead of the bit length. the runtime gorws exponentially with the number of bits.
+    --> as the number of columns grows the columns double. 
 
     **TODO**
 
-3.  Memoization would instead start at `dp[n][W]` and save only the cells
+5.  Memoization would instead start at `dp[n][W]` and save only the cells
     that the recursion reaches. Give one advantage of each approach.
 
     **TODO**
@@ -217,17 +225,18 @@ Use the lecture's `x = "ABCB"` and `y = "BDCAB"`. The completed table is
 provided so you can focus on the traceback.
 
 | Prefix of `x` | Empty | B | BD | BDC | BDCA | BDCAB |
-|---|---|---|---|---|---|---|
-| Empty | 0 | 0 | 0 | 0 | 0 | 0 |
-| A | 0 | 0 | 0 | 0 | 1 | 1 |
-| AB | 0 | 1 | 1 | 1 | 1 | 2 |
-| ABC | 0 | 1 | 1 | 2 | 2 | 2 |
-| ABCB | 0 | 1 | 1 | 2 | 2 | 3 |
+|---            |---    |---|--- |---  |---   |---    |
+| Empty         | 0     | 0 | 0  | 0   | 0    | 0     |
+| A             | 0     | 0 | 0  | 0   | 1    | 1     |
+| AB            | 0     | 1 | 1  | 1   | 1    | 2     |
+| ABC           | 0     | 1 | 1  | 2   | 2    | 2     |
+| ABCB          | 0     | 1 | 1  | 2   | 2    | 3     |
 
 **TODO 2.1:** Starting at `(4, 5)`, list each visited `(i, j)`, the move
 made, and any character recorded. Stop when either index reaches zero.
 Give the final subsequence. Explain the move from `(3, 4)` using the two
 neighboring values.
+
 
 **TODO**
 
@@ -243,11 +252,14 @@ Empty input strings are valid and have an empty LCS. Keep inputs unchanged.
 
 1.  For strings of lengths `m` and `n`, derive the table's time and space
     bounds and the traceback time.
+    --> Time and space : O(mn) for all of the cells of (m+1) x (n+ 1) 
+    --> traceback : O(m + n) 
 
     **TODO**
 
-2.  If we only needed the length, which rows would we need to keep while
+3.  If we only needed the length, which rows would we need to keep while
     computing a new row?
+    --> the previous row and the row being used 
 
     **TODO**
 
@@ -312,21 +324,26 @@ drops entries that only came from backward edges.
 
 Use the lecture network with `s = 0`, `A = 1`, `B = 2`, and `t = 3`:
 
-| Edge | `s -> A` | `s -> B` | `A -> B` | `A -> t` | `B -> t` |
-|---|---|---|---|---|---|
-| Capacity | 10 | 8 | 5 | 7 | 10 |
+| Edge     | `s -> A` | `s -> B` | `A -> B` | `A -> t` | `B -> t` |
+|---       |---       |---       |---       |---       |---       |
+| Capacity | 10       | 8        | 5        | 7        | 10       |
 
 **TODO 3.1:** Trace Edmonds–Karp. The first round is done for you.
 
-| Round | Path | Bottleneck | Total flow |
-|---|---|---|---|
-| 1 | `s -> A -> t` | 7 | 7 |
-| 2 | TODO | TODO | TODO |
-| 3 | TODO | TODO | TODO |
+| Round | Path             | Bottleneck | Total flow |
+|---    |---               |---         |---         |
+| 1     | `s -> A -> t`    | 7          | 7          |
+| 2     | s -> B -> t.     | 8          | 15         | 
+| 3     | s -> A -> B -> t | 2          | 17         |
 
 After round 3, BFS cannot reach `t`. Which vertices can it reach? Use them
 as `S`. List the edges from `S` to `T` and add their capacities. How does
 this compare with the total flow?
+--> vertices it can reach : 0 , 1, and 2
+--> edges from S to T : A-> t (capacity = 7) 
+                        B -> t (capacity = 10) 
+                        capacity = 17
+--> compare with total flow : min capacity of 17 = the max of 17
 
 **TODO**
 
@@ -340,19 +357,22 @@ flow matrix. Keep `capacity` unchanged.
 
 1.  Why do we add `b` to `residual[v][u]`? What can go wrong without
     backward edges?
+    --> we add b to residual[v][u] because ot allows for the path to go backwards from v to u.
+    --> without the backward edges, there would be greedy choices meaning the first max u find is the max. 
 
     **TODO**
 
-2.  Consider the diamond network with `s -> A`, `s -> B`, `A -> t`, and
+3.  Consider the diamond network with `s -> A`, `s -> B`, `A -> t`, and
     `B -> t`, each with capacity `C`, plus `A -> B` with capacity 1. How
     many rounds does Edmonds–Karp take? Why could a version that picks *any*
     augmenting path take `2C` rounds?
-
+    --> rounds : 2
+    --> a versions that picks any augmenting path takes 2C rounds because in each round ur only pushing 1 unit forward or backward, so that increases total flow by 1. 
     **TODO**
 
-3.  Edmonds–Karp performs `O(VE)` rounds, and each call to `bfs_path` may
+5.  Edmonds–Karp performs `O(VE)` rounds, and each call to `bfs_path` may
     scan the whole matrix. Give the total running time.
-
+    --> total running time : O(V^3E) 
     **TODO**
 
 ---
